@@ -1,6 +1,8 @@
 # Doma Result Generator
 
-[Install / update site](https://vipt.github.io/doma-result-generator/) · [日本語](README.ja.md) · [Contributing](CONTRIBUTING.md) · [Apache-2.0](LICENSE)
+[Doma Tools update site](https://vipt.github.io/doma-tools/) · [日本語](README.ja.md) · [Contributing](CONTRIBUTING.md) · [Apache-2.0](LICENSE)
+
+> **Doma Result Generator is now part of Doma Tools.** Install or update it through Doma Tools. [Doma Tools repository](https://github.com/vipt/doma-tools)
 
 An independent Eclipse plug-in that generates a Doma 2 entity from the columns returned by a SELECT. Designed for joins, projections, aggregates and SQL result sets that do not match a single table.
 
@@ -302,15 +304,22 @@ See [examples/name.properties](examples/name.properties) and the official [Entit
 - Eclipse IDE with Java Development Tools, targeting Eclipse **2023-12 / 4.30** or later; runtime Java **17+**.
 - A JDBC driver and database access allowing the SELECT used by official doma-gen.
 - A Java project using Doma 2. Generated classes use Java 8 language features and Java 8 date/time types.
-- To build: JDK 17+. The included Apache Maven Wrapper pins Maven 3.8.6 for the Tycho 3 build; use `mvnw.cmd` on Windows.
 
-In Eclipse, open **Help → Install New Software... → Add...** and enter this update site URL:
+For a new installation, open **Help → Install New Software... → Add...** in
+Eclipse and add the Doma Tools update site. Select **Doma → Doma Tools** and
+restart Eclipse after installation. The site also offers an offline ZIP.
+[Doma Tools update site](https://vipt.github.io/doma-tools/)
 
-```text
-https://vipt.github.io/doma-result-generator/
-```
+If the standalone generator is already installed, add the same site and run
+**Help → Check for Updates**. If both Doma Tools and Doma Result Generator have
+updates, apply them together. If you only have the standalone generator,
+install **Doma → Doma Tools** after updating it. Reopen the same workspace to
+keep your saved connection profiles and downloaded JDBC drivers.
+[Migration guide](https://github.com/vipt/doma-tools#install-this-fork)
 
-Select **Doma Result Generator**, review the installation details and license, and restart Eclipse. Future updates are available through **Help → Check for Updates**. The [installation page](https://vipt.github.io/doma-result-generator/) also offers a ZIP download.
+### Building the standalone source
+
+Use JDK 17 or later. The included Apache Maven Wrapper pins Maven 3.8.6 for Tycho 3. Use `mvnw.cmd` on Windows.
 
 Build the plug-in and p2 update site:
 
@@ -318,7 +327,8 @@ Build the plug-in and p2 update site:
 ./mvnw --batch-mode --no-transfer-progress verify
 ```
 
-The installable ZIP is `repository/target/doma-result-generator-repository-0.1.0-SNAPSHOT.zip`. In Eclipse select **Help → Install New Software... → Add... → Archive...**, select that ZIP, select **Doma Result Generator**, complete installation and restart. This build fetches its target platform from the pinned Eclipse 2023-12 repository.
+The standalone build produces `repository/target/doma-result-generator-repository-0.1.0-SNAPSHOT.zip`
+and uses the pinned Eclipse 2023-12 target platform.
 
 For development with Eclipse PDE, import `plugin` as an existing project, select a Java 17-compatible Eclipse target platform and launch **Run As → Eclipse Application**. The Maven build is the authoritative packaging path.
 
@@ -340,7 +350,13 @@ Eclipse connection profiles, preview, automatic dummy-argument preparation and e
 
 ## Open-source publication
 
-Source is hosted at [vipt/doma-result-generator](https://github.com/vipt/doma-result-generator), with the [Eclipse update site on GitHub Pages](https://vipt.github.io/doma-result-generator/). The Pages root serves both installation instructions and p2 metadata. It is an initial preview; consult the manual acceptance checklist in [CONTRIBUTING.md](CONTRIBUTING.md) and validate database/driver combinations before making support claims.
+This repository contains the original standalone source under Apache License 2.0.
+Current code and issue reports are in the Doma Tools repository.
+[Doma Tools](https://github.com/vipt/doma-tools)
+
+The following notes describe the standalone release workflow. The manual
+acceptance checklist covers testing database and driver combinations.
+[Acceptance checklist](CONTRIBUTING.md#manual-eclipse-acceptance-checklist)
 
 The **Build and deploy Pages** workflow builds and tests each push to `main`, assembles the landing page and p2 site with `python3 scripts/build_pages.py`, then deploys only a successful build. Pull requests are tested without publishing. GitHub Actions must be selected as the repository's Pages source. The workflow also retains test reports and the update-site ZIP as build artifacts; GitHub Releases are managed separately.
 

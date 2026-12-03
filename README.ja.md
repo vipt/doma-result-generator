@@ -1,6 +1,8 @@
 # Doma Result Generator
 
-[インストール・更新サイト](https://vipt.github.io/doma-result-generator/) · [English](README.md) · [Apache-2.0](LICENSE)
+[Doma Toolsの更新サイト](https://vipt.github.io/doma-tools/) · [English](README.md) · [Apache-2.0](LICENSE)
+
+> **Doma Result GeneratorはDoma Toolsに統合されました。** 今後のインストールと更新にはDoma Toolsをご利用ください。[Doma Toolsのリポジトリ](https://github.com/vipt/doma-tools)
 
 SELECTの結果を格納するDoma 2用のJavaクラスを生成する、独立したコミュニティ製のEclipseプラグインです。JOINや集計など、1つのテーブルと対応しない検索結果に利用できます。
 
@@ -243,23 +245,23 @@ private LocalDateTime createdDatetime;
 
 ## ビルド・インストール
 
-開発・実行環境はJava 17以上、Eclipseは2023-12 / 4.30以降を対象とします。ビルドは同梱のApache Maven WrapperでMaven 3.8.6を使用します。Windowsでは`mvnw.cmd`を使ってください。生成クラスのJava構文・日時型はJava 8に対応します。
+開発・実行環境はJava 17以上、Eclipseは2023-12 / 4.30以降を対象とします。生成クラスのJava構文・日時型はJava 8に対応します。
 
-公開版は、Eclipseの **Help → Install New Software... → Add...** で次のURLを指定するとインストールできます。
+新規インストールでは、Eclipseの **Help → Install New Software... → Add...** でDoma Toolsの更新サイトを追加し、**Doma → Doma Tools** をインストールしてからEclipseを再起動してください。オフライン用ZIPも取得できます。[Doma Toolsの更新サイト](https://vipt.github.io/doma-tools/)
 
-```text
-https://vipt.github.io/doma-result-generator/
-```
+単体版をお使いの場合は、同じ更新サイトを追加し、**Help → Check for Updates** を実行してください。Doma ToolsとDoma Result Generatorの両方に更新が表示された場合は、同時に適用します。単体版だけが入っていた場合は、更新後に **Doma → Doma Tools** をインストールしてください。同じワークスペースを開くと、接続プロファイルやダウンロード済みのJDBCドライバーを引き継げます。[日本語の導入ガイド](https://github.com/vipt/doma-tools/blob/master/doma-result-generator/README.ja.md)
 
-**Doma Result Generator**を選び、内容とライセンスを確認してインストール後に再起動してください。以降は **Help → Check for Updates** から更新できます。[導入ページ](https://vipt.github.io/doma-result-generator/)からZIP形式でも取得できます。
+### 単体版のソースからビルド
 
-ソースからビルドする場合:
+ビルドは同梱のApache Maven WrapperでMaven 3.8.6を使用します。Windowsでは`mvnw.cmd`を使ってください。
+
+リポジトリのルートで以下を実行します。
 
 ```sh
 ./mvnw --batch-mode --no-transfer-progress verify
 ```
 
-`repository/target/doma-result-generator-repository-0.1.0-SNAPSHOT.zip`が更新サイトのZIPになります。Eclipseの**Help → Install New Software... → Add... → Archive...**から選び、インストール後に再起動します。対象のJavaプロジェクトではDomaの依存関係とアノテーションプロセッサーを設定しておいてください。
+単体版のビルドでは、`repository/target/doma-result-generator-repository-0.1.0-SNAPSHOT.zip` に更新サイトのZIPが生成されます。対象のJavaプロジェクトではDomaの依存関係とアノテーションプロセッサーを設定しておいてください。
 
 Eclipse本体を取得せずにコアのテストだけ実行する場合:
 
@@ -279,8 +281,8 @@ Eclipseの接続プロファイル、プレビュー、既存クラスへの差�
 
 ## オープンソースとしての公開
 
-ソースの公開先は[vipt/doma-result-generator](https://github.com/vipt/doma-result-generator)、案内ページ兼Eclipse更新サイトは[GitHub Pages](https://vipt.github.io/doma-result-generator/)です。Apache License 2.0で配布します。初期プレビュー版として、確認済みの範囲と未検証の項目を導入ページに記載しています。
+このリポジトリでは単体版のソースをApache License 2.0で公開しています。現在のソースと不具合の報告先はDoma Toolsです。[Doma Toolsのリポジトリ](https://github.com/vipt/doma-tools)
 
-GitHub Actionsの **Build and deploy Pages** が、`main`へのpush時にビルド・テストを実行し、成功した場合に案内ページと更新サイトを公開します。Pull Requestではテストだけを実行します。GitHubの **Settings → Pages → Source** は **GitHub Actions** を使います。テスト結果と更新サイトZIPもActionsの成果物に保存します。GitHub Releasesの作成は別途行います。
+単体版の公開では、GitHub Actionsの **Build and deploy Pages** が、`main`へのpush時にビルド・テストを実行し、成功した場合に案内ページと更新サイトを公開します。Pull Requestではテストだけを実行します。GitHubの **Settings → Pages → Source** は **GitHub Actions** を使います。テスト結果と更新サイトZIPもActionsの成果物に保存します。GitHub Releasesの作成は別途行います。
 
-初回公開前には[CONTRIBUTING.md](CONTRIBUTING.md)のEclipse実機確認と、公開時に対応を表明するDB・ドライバーの組み合わせで確認してください。今後は、接続設定の再利用、Domaの動的SQLの展開などを拡張できます。
+DBとドライバーの組み合わせを確認する場合は、[CONTRIBUTING.mdのEclipse実機確認手順](CONTRIBUTING.md#manual-eclipse-acceptance-checklist)を参照してください。
